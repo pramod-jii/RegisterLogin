@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Page</title>
+
+    <style>
+      #box {
+        color: red;
+        text-align: center;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- <h1><a href="{% url 'logout' %}""> Logout </a></h1> -->
+    <form action="{% url 'logout' %}" method="post">
+      {% csrf_token %}
+      <button type="submit">Logout</button>
+    </form>
+
+    <!-- <h1>Hello: {{ request.user.username }}</h1> -->
+    <h1 id="box">Hello: {{ user.username }}</h1>
+  </body>
+</html>
